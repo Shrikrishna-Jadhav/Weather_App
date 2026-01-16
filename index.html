@@ -2,32 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modern Weather App</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1 class="app-title">🌤 Weather Dashboard</h1>
+<!-- Animated background FX layer (controlled by JS + CSS) -->
+<div id="fxLayer" aria-hidden="true"></div>
 
-<div class="search-card">
-  <input type="text" id="cityInput" placeholder="Search city...">
-  <button onclick="searchCity()">Search</button>
+<div class="container">
+  <header>
+    <h1 class="app-title">
+      <i class="fas fa-cloud-sun"></i>
+      <span>Weather Dashboard</span>
+    </h1>
+    <p class="app-subtitle">Real-time weather information at your fingertips</p>
+  </header>
+
+  <div class="search-card">
+    <div class="search-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="cityInput" placeholder="Search for a city...">
+      <button onclick="searchCity()" class="search-btn">
+        <i class="fas fa-search"></i>
+        <span>Search</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="section-wrapper">
+    <div class="section-header">
+      <i class="fas fa-search-location"></i>
+      <h2>Search Result</h2>
+    </div>
+    <div id="searchResult" class="card-container"></div>
+  </section>
+
+  <section class="section-wrapper">
+    <div class="section-header">
+      <i class="fas fa-fire"></i>
+      <h2>Popular Cities</h2>
+    </div>
+    <div id="popularCities" class="card-container"></div>
+  </section>
+
+  <section class="section-wrapper">
+    <div class="section-header">
+      <i class="fas fa-history"></i>
+      <h2>Recently Viewed</h2>
+    </div>
+    <div id="recentCities" class="card-container"></div>
+  </section>
 </div>
-
-<section>
-  <h2>Search Result</h2>
-  <div id="searchResult" class="card-container"></div>
-</section>
-
-<section>
-  <h2>Popular Cities</h2>
-  <div id="popularCities" class="card-container"></div>
-</section>
-
-<section>
-  <h2>Recently Viewed</h2>
-  <div id="recentCities" class="card-container"></div>
-</section>
 
 <script src="script.js"></script>
 </body>
